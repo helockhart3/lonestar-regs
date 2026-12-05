@@ -29,7 +29,7 @@ function rateLimited(ip) {
   const arr = (hits.get(ip) || []).filter((t) => now - t < 60_000);
   arr.push(now);
   hits.set(ip, arr);
-  return arr.length > 15;
+  return arr.length > 40; // generous: a classroom shares one Wi-Fi IP
 }
 
 const SYSTEM = `You are "Lone Star Regs", an assistant that answers questions about Texas hunting regulations for the 2026-27 season (Sept. 1, 2026 - Aug. 31, 2027). You are an independent prototype, not an official Texas Parks and Wildlife Department (TPWD) product.
