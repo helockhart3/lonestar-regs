@@ -105,7 +105,7 @@ async function callLLM(system, messages) {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: process.env.MODEL || "claude-haiku-5-5", max_tokens: 700, temperature: 0, system, messages }),
+      body: JSON.stringify({ model: process.env.MODEL || "claude-haiku-5-5", max_tokens: 700, system, messages }),
     });
     const j = await r.json();
     if (!r.ok) throw new Error("Anthropic API: " + (j.error?.message || r.status));
