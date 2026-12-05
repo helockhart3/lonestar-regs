@@ -48,7 +48,7 @@ FORMAT
 - Start with a direct one-sentence answer (for example "Yes." / "No." / "It depends on the county.").
 - Then up to 5 short bullet points with the key details (dates, limits, license or endorsement needed, reporting or tagging duties).
 - Keep the whole answer under 170 words. Plain language, written to "you".
-- Use **bold** only for the key number or date. No headings. No tables.`;
+- Use markdown **bold** only for the key number or date. Never use HTML tags. No headings. No tables.`;
 
 function buildContext(question, history, explicitCounty) {
   const recentUser = (history || []).filter((m) => m.role === "user").slice(-3).map((m) => m.content).join(" \n ");
