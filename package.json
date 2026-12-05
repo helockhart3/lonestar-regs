@@ -1,0 +1,11 @@
+{
+  "name": "lonestar-regs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Texas hunting regulations assistant grounded in the TPWD 2026-27 Outdoor Annual",
+  "scripts": {
+    "build": "node scripts/build-kb.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
