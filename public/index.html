@@ -156,7 +156,7 @@ function render(text, id) {
   let html = "", inList = false;
   for (let l of lines) {
     l = l.trim(); if (!l) continue;
-    l = l.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    l = l.replace(/&lt;\/?(b|strong)&gt;/g, "**").replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
          .replace(/\[(\d+)\]/g, (m, n) => `<sup class="cite"><a href="#src-${id}-${n}" data-src="${id}-${n}">${n}</a></sup>`);
     const li = l.match(/^([-*•]|\d+\.)\s+(.*)$/);
     if (li) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${li[2]}</li>`; }
