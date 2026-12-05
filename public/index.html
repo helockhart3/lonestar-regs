@@ -15,7 +15,7 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;display:flex;flex-direction:column;min-height:100dvh}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
   header{background:var(--olive);color:#fff;padding:14px 18px 12px;position:sticky;top:0;z-index:5;box-shadow:0 1px 0 rgba(0,0,0,.15)}
   .hwrap{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px}
   .logo{width:38px;height:38px;border-radius:10px;background:var(--orange);display:grid;place-items:center;font-size:22px;flex:none}
@@ -145,8 +145,8 @@ fetch("/meta.json").then(r => r.ok ? r.json() : null).then(m => {
 }).catch(() => {});
 
 qEl.addEventListener("input", () => { qEl.style.height = "auto"; qEl.style.height = Math.min(qEl.scrollHeight, 140) + "px"; });
-qEl.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
-form.addEventListener("submit", (e) => { e.preventDefault(); const q = qEl.value.trim(); if (q) ask(q); });
+qEl.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); const q = qEl.value.trim(); if (q && !send.disabled) ask(q); } });
+form.addEventListener("submit", (e) => { e.preventDefault(); const q = qEl.value.trim(); if (q && !send.disabled) ask(q); });
 $("#newchat").onclick = () => { history = []; thread.innerHTML = ""; $("#intro").style.display = ""; countySel.value = ""; qEl.focus(); };
 
 function esc(s){ return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
