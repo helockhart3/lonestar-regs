@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lone Star Regs | Texas Hunting Regulations Assistant</title>
+<meta name="description" content="Ask Texas hunting regulation questions in plain English. Answers cite the 2026-27 TPWD Outdoor Annual.">
+<meta name="theme-color" content="#2f3b24">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦌</text></svg>">
+<style>
+  :root{
+    --bg:#f5f2ea; --panel:#ffffff; --ink:#1f2419; --muted:#5f6656; --line:#e3ddcf;
+    --olive:#2f3b24; --olive2:#45552f; --orange:#d9530b; --orange-soft:#fdeee4; --chip:#ece6d6;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;display:flex;flex-direction:column;min-height:100dvh}
+  header{background:var(--olive);color:#fff;padding:14px 18px 12px;position:sticky;top:0;z-index:5;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+  .hwrap{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .logo{width:38px;height:38px;border-radius:10px;background:var(--orange);display:grid;place-items:center;font-size:22px;flex:none}
+  h1{font-size:19px;margin:0;letter-spacing:.2px}
+  .tag{font-size:13px;opacity:.85;margin:0}
+  .newbtn{margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+  .newbtn:hover{background:rgba(255,255,255,.1)}
+  main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:16px 14px 8px}
+  .notice{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+  .pill{font-size:12px;background:var(--chip);color:var(--olive);border-radius:999px;padding:4px 10px;font-weight:600}
+  .pill.warn{background:var(--orange-soft);color:#9a3a06}
+  .intro{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px 12px;margin-bottom:14px}
+  .intro h2{font-size:17px;margin:0 0 4px}
+  .intro p{margin:0 0 10px;color:var(--muted);font-size:14.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);background:#faf8f2;color:var(--ink);border-radius:999px;padding:8px 12px;font-size:13.5px;cursor:pointer;text-align:left;line-height:1.3}
+  .chip:hover{border-color:var(--olive2);background:#fff}
+  #thread{display:flex;flex-direction:column;gap:12px}
+  .msg{max-width:92%;border-radius:var(--radius);padding:12px 14px}
+  .user{align-self:flex-end;background:var(--olive);color:#fff;border-bottom-right-radius:4px;white-space:pre-wrap}
+  .bot{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:4px;width:92%}
+  .bot p{margin:0 0 8px}
+  .bot ul{margin:4px 0 8px;padding-left:20px}
+  .bot li{margin:3px 0}
+  .bot strong{color:#000}
+  sup.cite a{display:inline-block;min-width:18px;padding:0 5px;margin-left:1px;border-radius:6px;background:var(--orange-soft);color:#9a3a06;font-size:11px;font-weight:700;text-decoration:none;line-height:17px;text-align:center}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+  .meta span{font-size:11.5px;background:var(--chip);color:var(--muted);padding:2px 8px;border-radius:999px}
+  .sources{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+  .sources h3{font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0 0 6px}
+  .src{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:13.5px}
+  .src b{flex:none;width:22px;height:22px;border-radius:6px;background:var(--orange-soft);color:#9a3a06;display:grid;place-items:center;font-size:12px}
+  .src a{color:var(--olive2);font-weight:600;text-decoration:none}
+  .src a:hover{text-decoration:underline}
+  .src small{display:block;color:var(--muted);font-size:12px}
+  .src.flash{background:#fff6ef;border-radius:8px}
+  .fb{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:12.5px;color:var(--muted)}
+  .fb button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:3px 9px;cursor:pointer;font-size:14px}
+  .fb button.on{border-color:var(--olive2);background:#eef2e6}
+  .typing{color:var(--muted);font-style:italic}
+  .dots::after{content:"";animation:d 1.2s infinite steps(4)}
+  @keyframes d{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+  .err{background:#fff1f0;border-color:#f3c2bd}
+  footer.composer{position:sticky;bottom:0;background:linear-gradient(to top,var(--bg) 75%,rgba(245,242,234,0));padding:10px 14px calc(12px + env(safe-area-inset-bottom))}
+  .cwrap{max-width:860px;margin:0 auto}
+  .row{display:flex;gap:8px;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 4px 18px rgba(47,59,36,.08)}
+  select{border:1px solid var(--line);background:#faf8f2;border-radius:10px;padding:9px 8px;font-size:14px;max-width:150px;color:var(--ink)}
+  textarea{flex:1;border:0;outline:0;resize:none;font:inherit;padding:8px 6px;max-height:140px;background:transparent;min-width:0}
+  #send{background:var(--orange);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:700;font-size:15px;cursor:pointer}
+  #send:disabled{opacity:.5;cursor:default}
+  .fine{font-size:11.5px;color:var(--muted);text-align:center;margin-top:6px}
+  .fine a{color:var(--muted)}
+  @media (max-width:560px){
+    h1{font-size:17px}.tag{display:none}
+    .msg,.bot{max-width:100%;width:100%}
+    .row{flex-wrap:wrap}
+    select{max-width:none;width:100%;order:-1}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div class="logo" aria-hidden="true">🦌</div>
+    <div>
+      <h1>Lone Star Regs</h1>
+      <p class="tag">Texas hunting regulations, answered in plain English with citations</p>
+    </div>
+    <button class="newbtn" id="newchat" title="Start a new conversation">New chat</button>
+  </div>
+</header>
+
+<main>
+  <div class="notice">
+    <span class="pill">2026-27 season</span>
+    <span class="pill">Source: TPWD Outdoor Annual</span>
+    <span class="pill" id="countpill">254 counties</span>
+    <span class="pill warn">Independent prototype, not affiliated with TPWD</span>
+  </div>
+
+  <section class="intro" id="intro">
+    <h2>Ask about seasons, bag limits, licenses, or legal methods</h2>
+    <p>Every answer comes from the official 2026-27 Outdoor Annual and links to the page it used. Name a county for county-specific seasons and limits, or pick one below. Try one of these:</p>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <div id="thread" aria-live="polite"></div>
+</main>
+
+<footer class="composer">
+  <div class="cwrap">
+    <form class="row" id="form">
+      <select id="county" aria-label="County (optional)"><option value="">Any county</option></select>
+      <textarea id="q" rows="1" placeholder="Ask a Texas hunting question..." maxlength="600" aria-label="Your question"></textarea>
+      <button id="send" type="submit">Ask</button>
+    </form>
+    <div class="fine">Not legal advice. Confirm with the official <a href="https://tpwd.texas.gov/regulations/outdoor-annual/hunting/" target="_blank" rel="noopener">Outdoor Annual</a> before you hunt.</div>
+  </div>
+</footer>
+
+<script>
+const SAMPLES = [
+  "I'm a nonresident. Can I bow hunt a doe in Llano County in October? What license do I need?",
+  "How many bucks can I take in Washington County, and are there antler restrictions?",
+  "What's the daily bag limit for doves in the Central Zone?",
+  "Can my 12-year-old hunt without a license?",
+  "Do I need a federal duck stamp to hunt teal?",
+  "Can I hunt turkey in Matagorda County?",
+];
+const $ = (s) => document.querySelector(s);
+const thread = $("#thread"), form = $("#form"), qEl = $("#q"), send = $("#send"), countySel = $("#county");
+let history = [];
+
+for (const s of SAMPLES) {
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.textContent = s;
+  b.onclick = () => ask(s);
+  $("#chips").appendChild(b);
+}
+
+fetch("/meta.json").then(r => r.ok ? r.json() : null).then(m => {
+  if (!m) return;
+  for (const c of m.countyList || []) {
+    const o = document.createElement("option"); o.value = c.slug; o.textContent = c.name + " County"; countySel.appendChild(o);
+  }
+  if (m.counties) $("#countpill").textContent = m.counties + " counties";
+}).catch(() => {});
+
+qEl.addEventListener("input", () => { qEl.style.height = "auto"; qEl.style.height = Math.min(qEl.scrollHeight, 140) + "px"; });
+qEl.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+form.addEventListener("submit", (e) => { e.preventDefault(); const q = qEl.value.trim(); if (q) ask(q); });
+$("#newchat").onclick = () => { history = []; thread.innerHTML = ""; $("#intro").style.display = ""; countySel.value = ""; qEl.focus(); };
+
+function esc(s){ return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function render(text, id) {
+  const lines = esc(text).split(/\n+/);
+  let html = "", inList = false;
+  for (let l of lines) {
+    l = l.trim(); if (!l) continue;
+    l = l.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+         .replace(/\[(\d+)\]/g, (m, n) => `<sup class="cite"><a href="#src-${id}-${n}" data-src="${id}-${n}">${n}</a></sup>`);
+    const li = l.match(/^([-*•]|\d+\.)\s+(.*)$/);
+    if (li) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${li[2]}</li>`; }
+    else { if (inList) { html += "</ul>"; inList = false; } html += `<p>${l}</p>`; }
+  }
+  if (inList) html += "</ul>";
+  return html;
+}
+
+function addUser(text) {
+  const d = document.createElement("div"); d.className = "msg user"; d.textContent = text; thread.appendChild(d);
+}
+
+let counter = 0;
+async function ask(question) {
+  $("#intro").style.display = "none";
+  addUser(question);
+  qEl.value = ""; qEl.style.height = "auto";
+  send.disabled = true;
+  const bot = document.createElement("div"); bot.className = "msg bot";
+  bot.innerHTML = '<span class="typing">Checking the 2026-27 regulations<span class="dots"></span></span>';
+  thread.appendChild(bot); bot.scrollIntoView({ behavior: "smooth", block: "end" });
+  try {
+    const r = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ question, history, county: countySel.value || null }) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || "Request failed");
+    const id = ++counter;
+    let html = render(j.answer, id);
+    const chips = [...(j.county || []).map(c => c + " County"), ...(j.species || [])];
+    if (chips.length) html = `<div class="meta">${chips.map(c => `<span>${esc(c)}</span>`).join("")}</div>` + html;
+    if (j.sources && j.sources.length) {
+      html += `<div class="sources"><h3>Sources (TPWD Outdoor Annual 2026-27)</h3>` +
+        j.sources.map((s, i) => `<div class="src" id="src-${id}-${i + 1}"><b>${i + 1}</b><div><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a><small>${esc(s.section || "")}</small></div></div>`).join("") + `</div>`;
+    }
+    html += `<div class="fb">Was this helpful? <button data-r="up" aria-label="Helpful">👍</button><button data-r="down" aria-label="Not helpful">👎</button><span class="thanks"></span></div>`;
+    bot.innerHTML = html;
+    bot.querySelectorAll(".fb button").forEach(b => b.onclick = () => {
+      bot.querySelectorAll(".fb button").forEach(x => x.classList.remove("on")); b.classList.add("on");
+      fetch("/api/feedback", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ rating: b.dataset.r, question, answer: j.answer }) });
+      bot.querySelector(".thanks").textContent = "Thanks, logged for the pilot review.";
+    });
+    bot.querySelectorAll("sup.cite a").forEach(a => a.onclick = (e) => {
+      e.preventDefault(); const el = document.getElementById("src-" + a.dataset.src);
+      if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1400); }
+    });
+    history.push({ role: "user", content: question }, { role: "assistant", content: j.answer });
+    history = history.slice(-6);
+  } catch (e) {
+    bot.classList.add("err");
+    bot.textContent = "Sorry, I couldn't get an answer just now (" + e.message + "). Please try again.";
+  } finally {
+    send.disabled = false; qEl.focus();
+  }
+}
+</script>
+</body>
+</html>
