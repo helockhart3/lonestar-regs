@@ -105,11 +105,13 @@ async function callLLM(system, messages) {
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
       headers: { "content-type": "application/json", "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: process.env.MODEL || "claude-haiku-5-5", max_tokens: 700, system, messages }),
+      body: JSON.stringify({ model: process.env.MODEL || "claude-haiku-5-5", max_tokens: 4000, system, messages }),
     });
     const j = await r.json();
     if (!r.ok) throw new Error("Anthropic API: " + (j.error?.message || r.status));
-    return j.content.map((c) => c.text || "").join("");
+    const out = (j.content || []).filter((c) => c.type === "text").map((c) => c.text).join("");
+    if (!out.trim()) throw new Error("Empty answer (stop_reason: " + j.stop_reason + ", blocks: " + (j.content || []).map((c) => c.type).join(",") + ")");
+    return out;
   }
   if (provider === "gemini") {
     const model = process.env.MODEL || "gemini-flash-latest";
