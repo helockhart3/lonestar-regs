@@ -1,0 +1,7 @@
+{
+  "buildCommand": "node scripts/build-kb.mjs",
+  "outputDirectory": "public",
+  "functions": {
+    "api/ask.js": { "maxDuration": 60 }
+  }
+}
