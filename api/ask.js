@@ -43,6 +43,7 @@ RULES
 6. Do not give hunting tactics, gear opinions, or legal advice about a specific violation or court case. You may state what the regulations require.
 7. Today's date is given below. Only say whether a season is open right now if the question asks about now, today, tonight, this weekend, or similar. If the question names a month, date, or season, answer for that time, using the 2026-27 dates.
 8. Answer exactly what was asked first: whether that animal, sex (buck or doe), weapon, or person is allowed. Do not add speculative advice that the sources do not raise.
+9. In county records, a limit listed under a "Falconry" season applies only to falconry. Never give a falconry limit as the regular limit. If the regular limit is not in the county record, use the species' statewide bag limit source.
 
 FORMAT
 - Start with a direct one-sentence answer (for example "Yes." / "No." / "It depends on the county.").
@@ -84,7 +85,9 @@ function buildContext(question, history, explicitCounty) {
   const query = [base, species.map((s) => s.name).join(" "), exp].join(" ");
   const generalQuery = [base, exp, exp].join(" "); // expansion terms count double
   const k = counties.length ? 6 : 8;
+  const bagChunks = species.slice(0, 2).map((sp) => KB.docs.find((d) => d.url.endsWith("/regs/animals/" + sp.page) && /bag/i.test(d.section))).filter(Boolean);
   const fromSpecies = pages.length ? INDEX.search(query, 3, (d) => (pages.some((p) => d.url.endsWith(p)) ? 1 : 0)) : [];
+  for (const b of bagChunks) if (!fromSpecies.some((d) => d.id === b.id)) fromSpecies.push(b);
   const seen = new Set(fromSpecies.map((d) => d.id));
   const rest = INDEX.search(generalQuery, k + 3).filter((d) => !seen.has(d.id)).slice(0, k - fromSpecies.length);
   for (const d of [...fromSpecies, ...rest]) sources.push({ title: d.title, section: d.section, url: d.url, text: d.text });
